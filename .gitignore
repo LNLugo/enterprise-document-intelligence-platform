@@ -1,0 +1,35 @@
+# Environment
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Logs
+logs/
+
+# Data
+data/vectorstore/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment
+.env.*
+
+# Local databases
+*.db
+
+# macOS / Windows
+Desktop.ini
