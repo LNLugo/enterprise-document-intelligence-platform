@@ -39,12 +39,16 @@ def config():
     """
     typer.echo("Current Configuration")
     typer.echo("---------------------")
-    typer.echo(f"Model            : {settings.model_name}")
+    typer.echo(f"Chat Model       : {settings.chat_model}")
+    typer.echo(f"Embedding Model  : {settings.embedding_model}")
     typer.echo(f"Chunk Size       : {settings.chunk_size}")
     typer.echo(f"Chunk Overlap    : {settings.chunk_overlap}")
     typer.echo(f"Top K            : {settings.top_k}")
-    typer.echo(f"API Key Loaded   : {'Yes' if settings.openai_api_key else 'No'}")
-
+    typer.echo(f"Vector DB        : {settings.vector_db}")
+    typer.echo(f"Vector DB Path   : {settings.vector_db_path}")
+    typer.echo(f"Collection       : {settings.collection_name}")
+    typer.echo(f"API Key Loaded   : {'Yes' if settings.openai_api_key else 'No'}"
+    )
 
 @app.command()
 def version():
