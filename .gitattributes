@@ -1,13 +1,22 @@
+# Auto-detect text files and normalize line endings
 * text=auto
 
+# Source files
 *.py text eol=lf
 *.md text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 *.json text eol=lf
+*.txt text eol=lf
 
+# Windows scripts
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
 *.pdf binary
 *.png binary
 *.jpg binary
 *.jpeg binary
+*.gif binary
