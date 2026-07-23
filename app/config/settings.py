@@ -8,8 +8,8 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-3-large"
     vector_db: str = "chroma"
 
-    chunk_size: int = 500
-    chunk_overlap: int = 50
+    chunk_size: int = 1000
+    chunk_overlap: int = 200
     top_k: int = 5
 
     model_config = SettingsConfigDict(
