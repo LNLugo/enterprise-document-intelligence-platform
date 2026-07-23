@@ -1,0 +1,27 @@
+workspace "Enterprise Document Intelligence Platform" "Production-grade Enterprise RAG Platform" {
+
+    model {
+
+        user = person "Enterprise User" "Knowledge worker using enterprise AI."
+
+        edip = softwareSystem "Enterprise Document Intelligence Platform" "Production-grade RAG platform."
+
+        user -> edip "Asks questions"
+
+    }
+
+    views {
+
+        systemContext edip {
+
+            include *
+
+            autolayout lr
+
+        }
+
+        theme default
+
+    }
+
+}
