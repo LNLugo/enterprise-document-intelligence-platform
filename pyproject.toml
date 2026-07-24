@@ -32,3 +32,7 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+filterwarnings = [
+    "ignore:`langchain-community` is being sunset:DeprecationWarning",
+]
