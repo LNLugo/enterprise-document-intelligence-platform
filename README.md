@@ -4,6 +4,72 @@
 
 ---
 
+## 🚀 Reference Implementation
+
+The **Enterprise AI Reference Architecture (EAIRA)** is a technology-agnostic blueprint for designing enterprise-grade AI platforms. To demonstrate these architectural principles in practice, this project is complemented by the **Enterprise Document Intelligence Platform (EDIP)**.
+
+EDIP is the production reference implementation of EAIRA, translating the architecture into a working software platform that showcases enterprise AI engineering patterns, Retrieval-Augmented Generation (RAG), and Agentic AI.
+
+**Enterprise Document Intelligence Platform (EDIP):**
+https://github.com/LNLugo/enterprise-document-intelligence-platform
+
+### What EDIP Demonstrates
+
+- Production-ready document ingestion pipeline
+- Intelligent document chunking and preprocessing
+- Embedding generation and vector databases
+- Semantic search and retrieval
+- Retrieval-Augmented Generation (RAG)
+- Agentic AI workflows and orchestration
+- Enterprise security and governance patterns
+- Evaluation and observability
+- Automated testing and CI/CD
+- Modular, extensible software architecture
+
+### Architecture-to-Implementation Mapping
+
+| Enterprise AI Reference Architecture (EAIRA) | Enterprise Document Intelligence Platform (EDIP) |
+|----------------------------------------------|--------------------------------------------------|
+| Enterprise AI principles | Production implementation |
+| Reference architecture | Executable platform |
+| C4 architecture models | Working system components |
+| Governance framework | Runtime enforcement |
+| Security patterns | Secure implementation |
+| AI design patterns | Reusable Python components |
+| Technology guidance | Technology implementation |
+| Strategic architecture | Operational solution |
+
+> **EAIRA defines the blueprint. EDIP validates the blueprint through a production-grade implementation.**
+>
+## 🌐 Enterprise AI Ecosystem
+
+```text
+                    Enterprise AI Ecosystem
+┌────────────────────────────────────────────────────────────┐
+│                                                            │
+│   Enterprise AI Reference Architecture (EAIRA)             │
+│   • Architecture Principles                               │
+│   • Governance                                             │
+│   • C4 Models                                              │
+│   • Design Patterns                                        │
+│   • Reference Models                                       │
+│                                                            │
+└───────────────────────┬────────────────────────────────────┘
+                        │
+                        │ defines
+                        ▼
+┌────────────────────────────────────────────────────────────┐
+│                                                            │
+│ Enterprise Document Intelligence Platform (EDIP)           │
+│ • RAG                                                      │
+│ • Agentic AI                                               │
+│ • Vector Search                                            │
+│ • Document Intelligence                                    │
+│ • Enterprise AI Engineering                                │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+```
+
 ## Overview
 
 The **Enterprise Document Intelligence Platform (EDIP)** demonstrates how modern enterprise AI systems are designed, built, and operated.
