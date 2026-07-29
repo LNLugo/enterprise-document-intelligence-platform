@@ -116,14 +116,30 @@ def ask(
         question=question,
         k=k,
     )
-    typer.echo(f"Verbose = {verbose}")
-    typer.echo("")
+
     typer.echo()
+
+    typer.echo("=" * 70)
+    typer.echo("Question")
+    typer.echo("=" * 70)
+    typer.echo(question)
+
+    typer.echo()
+    typer.echo("=" * 70)
+    typer.echo("Answer")
+    typer.echo("=" * 70)
+    typer.echo(result.answer)
+
+    typer.echo()
+    typer.echo("=" * 70)
     typer.echo("Sources")
-    typer.echo("-" * 70)
+    typer.echo("=" * 70)
 
     for source in result.sources:
-        typer.echo(source)
+        typer.echo(
+            f"{source.document} "
+            f"(page {source.page}, score={source.score:.3f})"
+        )
 
     if verbose:
         trace = result.trace
@@ -133,9 +149,9 @@ def ask(
         typer.echo("Diagnostics")
         typer.echo("=" * 70)
 
-        typer.echo(f"Trace ID : {trace.trace_id}")
-
-# ----------------------------------------------------------------------
+        if trace is not None:
+            typer.echo(f"Trace ID : {trace.trace_id}")
+    # ----------------------------------------------------------------------
 # CONFIG
 # ----------------------------------------------------------------------
 @app.command()
@@ -167,7 +183,7 @@ def version():
 
     typer.echo("")
     typer.echo("Enterprise Document Intelligence Platform")
-    typer.echo("Version 0.5.0")
+    typer.echo("Version 0.6.0")
     typer.echo("Phase 4 - Retrieval Augmented Generation")
     typer.echo("")
 

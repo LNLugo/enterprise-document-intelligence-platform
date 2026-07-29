@@ -1,16 +1,17 @@
 from dataclasses import dataclass
 
+from app.domain.rag_trace import RAGTrace
+from app.domain.source_reference import SourceReference
+
 
 @dataclass(slots=True)
-class ChatResult:
+class AnswerResult:
     """
-    Result returned from the language model.
+    Final response returned by the RAG pipeline.
     """
 
+    question: str
     answer: str
-
-    prompt_tokens: int
-
-    completion_tokens: int
-
-    total_tokens: int
+    sources: list[SourceReference]
+    latency_seconds: float
+    trace: RAGTrace | None = None
