@@ -1,5 +1,5 @@
 import typer
-
+from app.evaluation.evaluator import Evaluator
 from app.config.settings import settings
 from app.ingestion.pipeline import IngestionPipeline
 
@@ -154,6 +154,44 @@ def ask(
     # ----------------------------------------------------------------------
 # CONFIG
 # ----------------------------------------------------------------------
+@app.command()
+@app.command()
+def evaluate(dataset: str):
+    """
+    Evaluate the RAG system.
+    """
+
+    evaluator = Evaluator()
+
+    summary, results = evaluator.run(dataset)
+
+    typer.echo("")
+    typer.echo("=" * 70)
+    typer.echo("EDIP Evaluation Report")
+    typer.echo("=" * 70)
+
+    typer.echo(f"Dataset            : {summary.dataset}")
+    typer.echo(f"Questions          : {summary.total_questions}")
+    typer.echo(f"Passed             : {summary.passed}")
+    typer.echo(
+        f"Keyword Accuracy   : {summary.average_keyword_score:.1%}"
+    )
+    typer.echo(
+        f"Average Latency    : {summary.average_latency:.2f} sec"
+    )
+
+    typer.echo("")
+    typer.echo("-" * 70)
+
+    for result in results:
+        status = "PASS" if result.passed else "FAIL"
+
+        typer.echo(f"[{status}] {result.question}")
+        typer.echo(f"  Score   : {result.keyword_score:.1%}")
+        typer.echo(f"  Sources : {result.sources}")
+        typer.echo(f"  Latency : {result.latency_seconds:.2f} sec")
+        typer.echo("")
+
 @app.command()
 def config():
     """
