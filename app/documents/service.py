@@ -1,26 +1,21 @@
 from pathlib import Path
+from app.config.paths import RAW_DATA_DIR
+from app.documents.models import DocumentInfo
 
-from .models import DocumentInfo
+RAW_DATA_DIR = Path("data/raw")
 
 
 class DocumentService:
 
-    def list_documents(self) -> list[DocumentInfo]:
-        """
-        Temporary implementation.
+    def list_documents(self):
 
-        Later this will query Chroma metadata.
-        """
+        documents = []
 
-        docs = []
+        if RAW_DATA_DIR.exists():
 
-        data_dir = Path("data")
+            for pdf in RAW_DATA_DIR.glob("*.pdf"):
 
-        if data_dir.exists():
-
-            for pdf in data_dir.glob("*.pdf"):
-
-                docs.append(
+                documents.append(
                     DocumentInfo(
                         name=pdf.name,
                         pages=0,
@@ -29,4 +24,4 @@ class DocumentService:
                     )
                 )
 
-        return docs
+        return documents

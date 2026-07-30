@@ -1,11 +1,17 @@
 import streamlit as st
 
 from app.rag.rag_service import RAGService
-
+from app.documents.service import DocumentService
 
 def render_chat() -> None:
     st.title("Enterprise Document Intelligence Platform")
-
+    tab_chat, tab_docs, tab_eval = st.tabs(
+    [
+        "💬 Chat",
+        "📚 Documents",
+        "📊 Evaluation",
+    ]
+  )
     st.caption(
         "Production Enterprise RAG Assistant"
     )
@@ -88,7 +94,7 @@ Try asking one of these questions:
             col1.metric("Sources", len(result.sources))
             col2.metric("Status", "Grounded")
 
-            with st.expander("Sources"):
+        with st.expander("Sources"):
 
                 for source in result.sources:
                     st.markdown(
@@ -96,3 +102,47 @@ Try asking one of these questions:
                         f"(Page {source.page}, "
                         f"Score {source.score:.3f})"
                     )
+                    
+        with tab_docs:
+
+          st.subheader("Indexed Documents")
+
+    service = DocumentService()
+
+    documents = service.list_documents()
+
+    if not documents:
+        st.info("No indexed documents.")
+    else:
+
+        for doc in documents:
+
+            with st.container(border=True):
+
+                col1, col2 = st.columns([4, 1])
+
+                with col1:
+
+                    st.markdown(f"### 📄 {doc.name}")
+
+                    st.caption("Enterprise PDF")
+
+                with col2:
+
+                    if doc.indexed:
+                        st.success("Indexed")
+                    else:
+                        st.warning("Pending")
+
+                c1, c2 = st.columns(2)
+
+                c1.metric("Pages", doc.pages)
+                c2.metric("Chunks", doc.chunks)
+                
+                with tab_eval:
+
+                 st.subheader("Evaluation")
+
+    st.info(
+        "Evaluation dashboard coming in Release 0.9."
+           )
