@@ -1,0 +1,466 @@
+# Enterprise Document Intelligence Platform (EDIP)
+
+# Ubiquitous Language
+
+**Document ID:** DDD-004
+
+**Version:** 1.0
+
+**Status:** Approved
+
+**Phase:** Phase 1 – Enterprise Solution Architecture
+
+**Owner:** Chief Architect
+
+---
+
+# Purpose
+
+This document defines the official business vocabulary used throughout the Enterprise Document Intelligence Platform (EDIP).
+
+The objective is to ensure that architects, developers, business stakeholders, product owners, and AI engineers all use the same terminology.
+
+This vocabulary is authoritative.
+
+---
+
+# Principles
+
+1. One concept = One name
+
+2. One name = One meaning
+
+3. No synonyms inside the platform
+
+4. APIs, databases, documentation and source code must use these terms consistently.
+
+---
+
+# Core Business Terms
+
+## Document
+
+Definition
+
+A managed enterprise artifact stored within EDIP.
+
+Examples
+
+- PDF
+- Word
+- Excel
+- PowerPoint
+- Image
+
+Owned By
+
+Document Management
+
+---
+
+## Document Version
+
+Definition
+
+A specific immutable revision of a document.
+
+Owned By
+
+Document Management
+
+---
+
+## Collection
+
+Definition
+
+A logical grouping of documents.
+
+Examples
+
+- HR Policies
+- Legal Contracts
+- Financial Reports
+
+Owned By
+
+Document Management
+
+---
+
+## Metadata
+
+Definition
+
+Descriptive information associated with a document.
+
+Examples
+
+- Title
+- Author
+- Department
+- Classification
+- Tags
+- Created Date
+
+Owned By
+
+Document Management
+
+---
+
+## Chunk
+
+Definition
+
+The smallest searchable unit of document content.
+
+Examples
+
+- Paragraph
+- Table
+- Figure Caption
+- Section
+
+Owned By
+
+Knowledge Discovery
+
+---
+
+## Embedding
+
+Definition
+
+A vector representation of a chunk used for semantic search.
+
+Owned By
+
+Knowledge Discovery
+
+---
+
+## Search Index
+
+Definition
+
+The searchable representation of enterprise knowledge.
+
+Owned By
+
+Knowledge Discovery
+
+---
+
+## Citation
+
+Definition
+
+Evidence returned to support an AI response.
+
+Includes
+
+- Document
+- Page
+- Section
+- Confidence
+
+Owned By
+
+Knowledge Discovery
+
+---
+
+## Conversation
+
+Definition
+
+A user interaction session with the platform.
+
+Owned By
+
+Artificial Intelligence
+
+---
+
+## Prompt
+
+Definition
+
+A version-controlled instruction used by an AI model.
+
+Owned By
+
+AI Governance
+
+---
+
+## Model
+
+Definition
+
+An approved AI provider configuration.
+
+Examples
+
+- GPT-5
+- Azure OpenAI
+- Qwen2.5-VL
+- vLLM
+
+Owned By
+
+AI Governance
+
+---
+
+## Agent
+
+Definition
+
+An autonomous software component capable of executing tasks using tools and reasoning.
+
+Examples
+
+- Supervisor
+- Planner
+- Retriever
+- Citation Agent
+
+Owned By
+
+Artificial Intelligence
+
+---
+
+## Evaluation
+
+Definition
+
+The measurement of AI quality.
+
+Examples
+
+- Faithfulness
+- Context Precision
+- Recall
+- Hallucination Rate
+
+Owned By
+
+AI Governance
+
+---
+
+## Policy
+
+Definition
+
+A governance rule that controls AI behavior.
+
+Owned By
+
+AI Governance
+
+---
+
+## Risk
+
+Definition
+
+A measured assessment of AI impact and governance requirements.
+
+Owned By
+
+AI Governance
+
+---
+
+## Audit Record
+
+Definition
+
+An immutable record of an AI interaction.
+
+Owned By
+
+AI Governance
+
+---
+
+# Platform Terms
+
+## API Gateway
+
+Single entry point into EDIP.
+
+---
+
+## Provider
+
+An external AI model provider.
+
+Examples
+
+- OpenAI
+- Azure OpenAI
+- Ollama
+
+---
+
+## Model Serving
+
+Infrastructure responsible for AI inference.
+
+Examples
+
+- vLLM
+- Ollama
+
+---
+
+## Event
+
+A business notification emitted by a bounded context.
+
+Examples
+
+DocumentUploaded
+
+EmbeddingCreated
+
+ResponseGenerated
+
+---
+
+## Connector
+
+Software responsible for integrating EDIP with external systems.
+
+Examples
+
+- SharePoint Connector
+- SAP Connector
+- OneDrive Connector
+
+---
+
+# Forbidden Synonyms
+
+The following terms shall NOT be used interchangeably.
+
+| Correct | Do Not Use |
+|----------|------------|
+| Document | File |
+| Collection | Folder |
+| Conversation | Chat Session |
+| Prompt | Instruction |
+| Agent | Bot |
+| Embedding | Vector |
+| Evaluation | Test |
+| Policy | Rule Set |
+| Citation | Reference |
+| Metadata | Properties |
+
+---
+
+# Naming Standards
+
+## REST APIs
+
+Use nouns.
+
+Example
+
+```
+/documents
+
+/collections
+
+/search
+
+/chat
+
+/prompts
+```
+
+---
+
+## Events
+
+Use past tense.
+
+Examples
+
+```
+DocumentUploaded
+
+EmbeddingCreated
+
+ResponseGenerated
+
+PolicyApproved
+```
+
+---
+
+## Services
+
+Use the suffix "Service".
+
+Examples
+
+```
+DocumentService
+
+SearchService
+
+AgentService
+
+GovernanceService
+```
+
+---
+
+## Databases
+
+Use singular domain names.
+
+Examples
+
+```
+DocumentDB
+
+ConversationDB
+
+AuditDB
+```
+
+---
+
+# Governance
+
+Changes to this vocabulary require:
+
+- Architecture Review Board approval
+- ADR update
+- Documentation update
+
+No unofficial terminology may be introduced.
+
+---
+
+# Related Documents
+
+- DDD-001 Domain Overview
+- DDD-002 Bounded Contexts
+- DDD-003 Context Map
+- C4 Level 2 Container Diagram
+
+---
+
+# Next Deliverable
+
+C4 Level 3 – Component Diagram
+
+Document Platform

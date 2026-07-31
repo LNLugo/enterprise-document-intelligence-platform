@@ -20,3 +20,23 @@
 *.jpg binary
 *.jpeg binary
 *.gif binary
+
+# Auto-detect text files and normalize to LF in the repository
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# Markdown
+*.md text eol=lf
+
+# YAML
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# TOML
+*.toml text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.ps1 text eol=crlf
