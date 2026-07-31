@@ -1,27 +1,28 @@
 from pathlib import Path
-from app.config.paths import RAW_DATA_DIR
-from app.documents.models import DocumentInfo
 
-RAW_DATA_DIR = Path("data/raw")
+from app.documents.models import DocumentInfo
 
 
 class DocumentService:
+    """Service for indexed documents."""
 
-    def list_documents(self):
+    @staticmethod
+    def list_documents() -> list[DocumentInfo]:
+        raw_dir = Path("data/raw")
 
         documents = []
 
-        if RAW_DATA_DIR.exists():
+        if not raw_dir.exists():
+            return documents
 
-            for pdf in RAW_DATA_DIR.glob("*.pdf"):
-
-                documents.append(
-                    DocumentInfo(
-                        name=pdf.name,
-                        pages=0,
-                        chunks=0,
-                        indexed=True,
-                    )
+        for pdf in raw_dir.glob("*.pdf"):
+            documents.append(
+                DocumentInfo(
+                    name=pdf.name,
+                    pages=0,
+                    chunks=0,
+                    indexed=True,
                 )
+            )
 
         return documents
