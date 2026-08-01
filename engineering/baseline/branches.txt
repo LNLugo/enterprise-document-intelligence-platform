@@ -1,0 +1,6 @@
+  baseline/v0.2
+* feature/enterprise-modernization
+  main
+  remotes/origin/baseline/v0.2
+  remotes/origin/feature/enterprise-modernization
+  remotes/origin/main

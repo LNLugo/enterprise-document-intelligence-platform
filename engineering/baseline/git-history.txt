@@ -1,0 +1,28 @@
+* ad88761 (HEAD -> feature/enterprise-modernization, origin/feature/enterprise-modernization) docs: capture v0.2.0 engineering baseline
+* 9d55002 (origin/main, origin/baseline/v0.2, main, baseline/v0.2) Release Baseline v0.2
+* 482cbc9 Release v0.8.0-alpha - Professional UI Foundation
+* 1f91306 Start Release 0.9: Document Management
+* f068aed Sprint 2: Introduce DocumentService and dynamic sidebar metrics
+* 14fa9f9 Release v0.7.0 - Initial automated RAG evaluation framework
+* f437db0 Release v0.6.0 - Stable domain model and production RAG pipeline
+* e2f7e8a Refactor domain models for typed RAG architecture
+* c9ce31e Sprint 3: Implement semantic indexing with Chroma vector store
+* a19d647 Add files via upload
+* 0481054 Expand README with EDIP and EAIRA details
+| * a579802 (tag: v0.2.0) Release Baseline v0.2
+| * fd6cce3 (tag: v0.8.0-alpha) Release v0.8.0-alpha - Professional UI Foundation
+| * 011d9b7 Start Release 0.9: Document Management
+| * 19e95e4 Sprint 2: Introduce DocumentService and dynamic sidebar metrics
+| * 1e79f11 Release v0.7.0 - Initial automated RAG evaluation framework
+| * 47aedc2 Release v0.6.0 - Stable domain model and production RAG pipeline
+| * 8cd26e3 Refactor domain models for typed RAG architecture
+| * a5d9445 Sprint 3: Implement semantic indexing with Chroma vector store
+|/  
+* ef80f9f (tag: v0.1.0) test: configure pytest for EDIP unit testing
+* 6ecbf3b test: add unit test suite for ingestion pipeline
+* 8a0df8a fix: correct generation package initialization file
+* e59623e feat: implement document ingestion and chunking pipeline
+* f6196fd feat: implement document ingestion and chunking pipeline
+* d54412c feat: add ingestion pipeline and PDF document loader
+* c3788ad docs: add professional project README
+* d802efc Sprint 1: Initialize Enteprise Document Intellegence Platform
